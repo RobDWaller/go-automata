@@ -20,4 +20,10 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.12
+      - name: Run Test Coverage
+        run: go test -race -coverprofile=coverage.txt -covermode=atomic ./...
+      - name: Upload Test Coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
 
